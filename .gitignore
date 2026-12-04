@@ -2,8 +2,11 @@ __pycache__/
 *.pyc
 .venv/
 *.egg-info/
-data/raw/
-data/processed/
+data/*
+data/raw/*
+!data/raw/README.md
+data/processed/*
+!data/processed/README.md
 data/cache/
 data/en-*/
 data/final_data.zip
