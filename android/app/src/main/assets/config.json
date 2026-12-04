@@ -1,0 +1,70 @@
+{
+  "opset_version": 17,
+  "special_ids": {
+    "pad_id": 0,
+    "unk_id": 1,
+    "bos_id": 2,
+    "eos_id": 3
+  },
+  "model": {
+    "vocab_size": 16000,
+    "d_model": 384,
+    "n_heads": 6,
+    "d_ff": 1536,
+    "n_enc_layers": 6,
+    "n_dec_layers": 4,
+    "head_dim": 64,
+    "max_len": 128,
+    "tie_embeddings": true
+  },
+  "io": {
+    "encoder": {
+      "inputs": {
+        "src_ids": "int64[batch, src_len]"
+      },
+      "outputs": {
+        "cross_k": "float32[n_dec_layers, batch, n_heads, src_len, head_dim]",
+        "cross_v": "float32[n_dec_layers, batch, n_heads, src_len, head_dim]",
+        "src_bias": "float32[batch, 1, 1, src_len]"
+      }
+    },
+    "decoder_step": {
+      "inputs": {
+        "token_id": "int64[batch, 1]",
+        "step": "int64[1]",
+        "self_k": "float32[n_dec_layers, batch, n_heads, past_len, head_dim]",
+        "self_v": "float32[n_dec_layers, batch, n_heads, past_len, head_dim]",
+        "cross_k": "float32[n_dec_layers, batch, n_heads, src_len, head_dim]",
+        "cross_v": "float32[n_dec_layers, batch, n_heads, src_len, head_dim]",
+        "src_bias": "float32[batch, 1, 1, src_len]"
+      },
+      "outputs": {
+        "logits": "float32[batch, vocab_size]",
+        "new_self_k": "float32[n_dec_layers, batch, n_heads, past_len + 1, head_dim]",
+        "new_self_v": "float32[n_dec_layers, batch, n_heads, past_len + 1, head_dim]"
+      }
+    }
+  },
+  "files": {
+    "encoder_int8": {
+      "file": "encoder.int8.onnx",
+      "size_bytes": 18380579
+    },
+    "decoder_int8": {
+      "file": "decoder_step.int8.onnx",
+      "size_bytes": 20772639
+    },
+    "encoder_fp32": {
+      "file": "encoder.onnx",
+      "size_bytes": 72191799
+    },
+    "decoder_fp32": {
+      "file": "decoder_step.onnx",
+      "size_bytes": 82541825
+    },
+    "tokenizer": {
+      "file": "spm.model",
+      "size_bytes": 371703
+    }
+  }
+}
